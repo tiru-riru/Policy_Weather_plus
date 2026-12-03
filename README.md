@@ -16,4 +16,4 @@ Aplikacja zapewnia kompleksową wiedzę o aktualnych warunkach atmosferycznych, 
 
 
 ## Polityka Prywatności
-Zapoznaj się z naszą [polityką prywatności](privacy_policy.txt).
+Zapoznaj się z naszą [polityką prywatności](https://tiru-riru.github.io/Policy_Weather_plus/) ([źródło](index.html)).

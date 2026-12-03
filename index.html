@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polityka prywatności – Pogoda+</title>
+  <style>
+    :root { --bg: #ffffff; --fg: #1d1d1f; --muted: #5f6368; --accent: #3949ab; --line: #e0e0e0; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #121212; --fg: #e8e8e8; --muted: #a0a0a0; --accent: #9fa8da; --line: #333; }
+    }
+    body { margin: 0; background: var(--bg); color: var(--fg);
+           font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+    h1 { font-size: 1.8rem; margin-bottom: 0.2rem; }
+    h2 { font-size: 1.2rem; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+    .meta { color: var(--muted); margin-top: 0; }
+    a { color: var(--accent); }
+    table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+    th, td { text-align: left; vertical-align: top; padding: 8px; border-bottom: 1px solid var(--line); }
+    .scroll { overflow-x: auto; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Polityka prywatności aplikacji Pogoda+</h1>
+  <p class="meta">Obowiązuje od: 3 grudnia 2026 r. · Wersja aplikacji: 1.1 i nowsze</p>
+
+  <p>Ta polityka opisuje, jakie dane przetwarza aplikacja Pogoda+ na Androida, w jakim celu
+  i komu są przekazywane. Aplikacja jest bezpłatna, nie wyświetla reklam, nie wymaga konta
+  i nie używa narzędzi analitycznych ani śledzących.</p>
+
+  <h2>1. Administrator danych</h2>
+  <p>Administratorem danych jest autor aplikacji, wskazany jako jej deweloper na stronie aplikacji w Google Play.
+  Kontakt w sprawach prywatności: <a href="mailto:hub.kow.dev@gmail.com">hub.kow.dev@gmail.com</a>.</p>
+
+  <h2>2. Jakie dane i po co</h2>
+  <div class="scroll">
+  <table>
+    <tr><th>Dane</th><th>Cel</th><th>Dokąd trafiają</th></tr>
+    <tr>
+      <td>Przybliżona lokalizacja urządzenia (uprawnienie systemowe „przybliżona lokalizacja” — Android zaokrągla ją do ok. 2 km)</td>
+      <td>Pobranie prognozy pogody i jakości powietrza dla Twojego położenia</td>
+      <td>Do serwera pośredniczącego aplikacji (Cloudflare Workers), który zaokrągla współrzędne do ok. 1 km
+          i przekazuje je do WeatherAPI.com. Twój adres IP nie jest przekazywany do WeatherAPI.com.</td>
+    </tr>
+    <tr>
+      <td>Przybliżona lokalizacja urządzenia</td>
+      <td>Ustalenie powiatu do wyświetlenia ostrzeżeń meteorologicznych IMGW-PIB</td>
+      <td>Nigdzie — powiat jest ustalany w telefonie, na podstawie mapy wbudowanej w aplikację.
+          Aplikacja pobiera z IMGW-PIB listę wszystkich ostrzeżeń w Polsce, bez wysyłania lokalizacji.</td>
+    </tr>
+    <tr>
+      <td>Nazwa wpisana w wyszukiwarkę miejscowości</td>
+      <td>Wyszukanie miejscowości</td>
+      <td>Do Open-Meteo (usługa Geocoding API).</td>
+    </tr>
+    <tr>
+      <td>Zapisane miejsca (nazwa i współrzędne miejscowości, które sam zapiszesz)</td>
+      <td>Szybkie przełączanie między miejscami</td>
+      <td>Nigdzie — zostają wyłącznie w pamięci telefonu. Kopia zapasowa danych aplikacji jest wyłączona.</td>
+    </tr>
+  </table>
+  </div>
+  <p>Aplikacja <strong>nie przechowuje</strong> Twojej lokalizacji ani historii zapytań — lokalizacja jest
+  używana tylko do bieżącego zapytania o pogodę. Serwer pośredniczący nie zapisuje współrzędnych w dziennikach;
+  odpowiedzi z prognozą (bez danych o użytkowniku) przechowuje przez 10 minut, aby ograniczyć liczbę zapytań.</p>
+  <p>Każde połączenie z internetem ujawnia odbiorcy adres IP urządzenia. Odbiorcy wymienieni niżej
+  przetwarzają go na zasadach opisanych w ich politykach prywatności.</p>
+
+  <h2>3. Podstawa prawna</h2>
+  <p>Dane są przetwarzane, aby dostarczyć funkcje, z których korzystasz w aplikacji
+  (art. 6 ust. 1 lit. b RODO). Lokalizacja jest używana wyłącznie po udzieleniu zgody w systemie Android;
+  z pogody możesz też korzystać bez tej zgody, wybierając miejscowość ręcznie.</p>
+
+  <h2>4. Odbiorcy danych</h2>
+  <ul>
+    <li><strong>Cloudflare, Inc.</strong> — hosting serwera pośredniczącego (Cloudflare Workers).
+      <a href="https://www.cloudflare.com/privacypolicy/">Polityka prywatności Cloudflare</a></li>
+    <li><strong>WeatherAPI.com</strong> — dane pogodowe i jakości powietrza (otrzymuje tylko zaokrąglone współrzędne od serwera pośredniczącego).
+      <a href="https://www.weatherapi.com/privacy.aspx">Polityka prywatności WeatherAPI.com</a></li>
+    <li><strong>Open-Meteo</strong> — wyszukiwanie miejscowości (dane GeoNames).
+      <a href="https://open-meteo.com/en/terms#privacy">Zasady prywatności Open-Meteo</a></li>
+    <li><strong>Instytut Meteorologii i Gospodarki Wodnej – Państwowy Instytut Badawczy</strong> — ostrzeżenia meteorologiczne (bez lokalizacji).
+      <a href="https://www.imgw.pl/polityka-prywatnosci">Polityka prywatności IMGW-PIB</a></li>
+  </ul>
+  <p>Część z tych podmiotów może przetwarzać dane poza Europejskim Obszarem Gospodarczym — zasady i zabezpieczenia
+  opisują ich polityki prywatności.</p>
+  <p>Linki w aplikacji (np. do źródeł danych) otwierają się w przeglądarce, na zasadach danej strony.</p>
+
+  <h2>5. Twoje prawa i kontrola</h2>
+  <ul>
+    <li>Zgodę na lokalizację możesz w każdej chwili cofnąć w ustawieniach systemu Android.</li>
+    <li>Zapisane miejsca usuniesz w aplikacji (lista miejsc) albo usuwając aplikację lub jej dane.</li>
+    <li>Masz prawo do dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania i sprzeciwu,
+      a także prawo skargi do Prezesa Urzędu Ochrony Danych Osobowych. Ponieważ aplikacja ani jej autor
+      nie przechowują Twoich danych, w praktyce nie ma ich do udostępnienia ani usunięcia po stronie autora —
+      w razie pytań napisz na adres podany wyżej.</li>
+  </ul>
+
+  <h2>6. Dzieci</h2>
+  <p>Aplikacja nie jest kierowana do dzieci i nie zbiera świadomie danych dzieci.</p>
+
+  <h2>7. Zmiany polityki</h2>
+  <p>O zmianach poinformujemy, aktualizując tę stronę i datę na początku dokumentu.
+  Historia zmian jest dostępna w <a href="https://github.com/tiru-riru/Policy_Weather_plus/commits/main">repozytorium</a>.</p>
+</main>
+</body>
+</html>
