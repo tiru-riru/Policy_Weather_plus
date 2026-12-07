@@ -24,7 +24,7 @@
 <body>
 <main>
   <h1>Polityka prywatności aplikacji Pogoda+</h1>
-  <p class="meta">Obowiązuje od: 3 grudnia 2026 r. · Wersja aplikacji: 1.1 i nowsze</p>
+  <p class="meta">Obowiązuje od: 7 grudnia 2026 r. · Wersja aplikacji: 1.2 i nowsze</p>
 
   <p>Ta polityka opisuje, jakie dane przetwarza aplikacja Pogoda+ na Androida, w jakim celu
   i komu są przekazywane. Aplikacja jest bezpłatna, nie wyświetla reklam, nie wymaga konta
@@ -42,13 +42,18 @@
       <td>Przybliżona lokalizacja urządzenia (uprawnienie systemowe „przybliżona lokalizacja” — Android zaokrągla ją do ok. 2 km)</td>
       <td>Pobranie prognozy pogody i jakości powietrza dla Twojego położenia</td>
       <td>Do serwera pośredniczącego aplikacji (Cloudflare Workers), który zaokrągla współrzędne do ok. 1 km
-          i przekazuje je do WeatherAPI.com. Twój adres IP nie jest przekazywany do WeatherAPI.com.</td>
+          i przekazuje je do WeatherAPI.com razem z kodem języka aplikacji (opisy pogody w Twoim języku).
+          Twój adres IP nie jest przekazywany do WeatherAPI.com.</td>
     </tr>
     <tr>
       <td>Przybliżona lokalizacja urządzenia</td>
-      <td>Ustalenie powiatu do wyświetlenia ostrzeżeń meteorologicznych IMGW-PIB</td>
-      <td>Nigdzie — powiat jest ustalany w telefonie, na podstawie mapy wbudowanej w aplikację.
-          Aplikacja pobiera z IMGW-PIB listę wszystkich ostrzeżeń w Polsce, bez wysyłania lokalizacji.</td>
+      <td>Wyświetlenie ostrzeżeń meteorologicznych krajowych służb meteorologicznych z systemu
+          EUMETNET MeteoAlarm (w Polsce: IMGW-PIB) dla Twojego położenia</td>
+      <td>Obszar ostrzeżeń (np. powiat) jest ustalany w telefonie, na podstawie mapy wbudowanej w aplikację.
+          Do serwera pośredniczącego aplikacji trafiają: kod kraju, kod tego obszaru, współrzędne zaokrąglone do ok. 1 km
+          i kod języka aplikacji. Serwer pobiera z MeteoAlarm wszystkie aktualne ostrzeżenia danego kraju
+          i wybiera te, które dotyczą Twojego położenia — <strong>MeteoAlarm nie otrzymuje Twojej lokalizacji</strong>
+          ani adresu IP.</td>
     </tr>
     <tr>
       <td>Nazwa wpisana w wyszukiwarkę miejscowości</td>
@@ -60,11 +65,17 @@
       <td>Szybkie przełączanie między miejscami</td>
       <td>Nigdzie — zostają wyłącznie w pamięci telefonu. Kopia zapasowa danych aplikacji jest wyłączona.</td>
     </tr>
+    <tr>
+      <td>Ustawienia aplikacji (motyw, jednostki, język)</td>
+      <td>Zapamiętanie Twoich wyborów</td>
+      <td>Nigdzie — zostają wyłącznie w pamięci telefonu.</td>
+    </tr>
   </table>
   </div>
   <p>Aplikacja <strong>nie przechowuje</strong> Twojej lokalizacji ani historii zapytań — lokalizacja jest
   używana tylko do bieżącego zapytania o pogodę. Serwer pośredniczący nie zapisuje współrzędnych w dziennikach;
-  odpowiedzi z prognozą (bez danych o użytkowniku) przechowuje przez 10 minut, aby ograniczyć liczbę zapytań.</p>
+  odpowiedzi z prognozą (bez danych o użytkowniku) przechowuje przez 10 minut, a dane MeteoAlarm (kanały krajowe
+  i treść ostrzeżeń, także bez danych o użytkowniku) — do 10 minut, aby ograniczyć liczbę zapytań.</p>
   <p>Każde połączenie z internetem ujawnia odbiorcy adres IP urządzenia. Odbiorcy wymienieni niżej
   przetwarzają go na zasadach opisanych w ich politykach prywatności.</p>
 
@@ -81,9 +92,10 @@
       <a href="https://www.weatherapi.com/privacy.aspx">Polityka prywatności WeatherAPI.com</a></li>
     <li><strong>Open-Meteo</strong> — wyszukiwanie miejscowości (dane GeoNames).
       <a href="https://open-meteo.com/en/terms#privacy">Zasady prywatności Open-Meteo</a></li>
-    <li><strong>Instytut Meteorologii i Gospodarki Wodnej – Państwowy Instytut Badawczy</strong> — ostrzeżenia meteorologiczne (bez lokalizacji).
-      <a href="https://www.imgw.pl/polityka-prywatnosci">Polityka prywatności IMGW-PIB</a></li>
   </ul>
+  <p>Ostrzeżenia meteorologiczne pochodzą z <a href="https://www.meteoalarm.org">EUMETNET – MeteoAlarm</a>.
+  Pobiera je serwer pośredniczący, bez Twojej lokalizacji i adresu IP, więc MeteoAlarm ani krajowe służby
+  meteorologiczne nie otrzymują Twoich danych.</p>
   <p>Część z tych podmiotów może przetwarzać dane poza Europejskim Obszarem Gospodarczym — zasady i zabezpieczenia
   opisują ich polityki prywatności.</p>
   <p>Linki w aplikacji (np. do źródeł danych) otwierają się w przeglądarce, na zasadach danej strony.</p>
